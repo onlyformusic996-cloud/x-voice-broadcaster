@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>X 大V 实时播报</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="header-main">
+        <h1>X 大V 实时播报</h1>
+        <p class="subtitle">关注的大V一发帖，立刻语音提醒</p>
+      </div>
+      <div class="status-bar">
+        <span id="connectionStatus" class="badge badge-offline">连接中...</span>
+        <span id="monitorMode" class="badge badge-mode">--</span>
+      </div>
+    </header>
+
+    <section class="controls card">
+      <div class="control-row">
+        <label class="toggle">
+          <input type="checkbox" id="voiceEnabled" checked>
+          <span>语音播报</span>
+        </label>
+        <label class="toggle">
+          <input type="checkbox" id="quietHoursEnabled">
+          <span>免打扰 23:00–08:00</span>
+        </label>
+        <div class="rate-control">
+          <label for="speechRate">语速</label>
+          <input type="range" id="speechRate" min="0.8" max="1.6" step="0.1" value="1.1">
+        </div>
+      </div>
+
+      <form id="addUserForm" class="add-user-form">
+        <input
+          type="text"
+          id="usernameInput"
+          placeholder="输入 X 用户名，如 elonmusk"
+          autocomplete="off"
+          required
+        >
+        <button type="submit">添加关注</button>
+      </form>
+    </section>
+
+    <section class="layout">
+      <aside class="card sidebar">
+        <h2>关注列表</h2>
+        <ul id="userList" class="user-list"></ul>
+      </aside>
+
+      <main class="card feed">
+        <div class="feed-header">
+          <h2>实时动态</h2>
+          <button id="clearFeedBtn" type="button" class="btn-ghost">清空显示</button>
+        </div>
+        <div id="tweetFeed" class="tweet-feed">
+          <p class="empty-state">等待新帖子...</p>
+        </div>
+      </main>
+    </section>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
