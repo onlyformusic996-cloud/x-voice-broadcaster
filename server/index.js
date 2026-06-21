@@ -159,6 +159,10 @@ app.get('/api/tweets', (req, res) => {
   res.json({ tweets: store.getTweetHistory(limit) });
 });
 
+app.get('/health', (_req, res) => {
+  res.json({ ok: true, mode: monitorStatus.mode, connected: monitorStatus.connected });
+});
+
 const server = http.createServer(app);
 const wss = new WebSocketServer({ server });
 
@@ -179,8 +183,8 @@ wss.on('connection', (ws) => {
   });
 });
 
-server.listen(PORT, () => {
-  console.log(`\n  X Voice Broadcaster running at http://localhost:${PORT}\n`);
+server.listen(PORT, '0.0.0.0', () => {
+  console.log(`\n  X Voice Broadcaster running on port ${PORT}\n`);
   restartMonitor();
 });
 
